@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Godpicked support</title>
+<meta name="description" content="Help with Godpicked: fixing problems, playing with friends, your save, controls, and how to reach us.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120e24">
+<meta property="og:title" content="Godpicked support">
+<meta property="og:description" content="Fixes, answers and a way to reach us.">
+<meta property="og:image" content="https://godpicked.github.io/img/share.jpg">
+<meta property="og:url" content="https://godpicked.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <picture>
+    <source media="(max-width:640px)" srcset="img/hero-tall.webp">
+    <img class="art" src="img/hero.webp" alt="Six followers in winter coats stand in a moonlit snowy wood, with the masked Hollow Hunter towering behind them.">
+  </picture>
+  <div class="top">
+    <img class="logo" src="img/logo.webp" width="900" height="230" alt="Godpicked">
+    <h1>How can we help?</h1>
+    <form id="find" role="search">
+      <label class="hide" for="q">Search the answers</label>
+      <input id="q" type="search" placeholder="Try “code”, “slow” or “save”" autocomplete="off">
+    </form>
+  </div>
+</header>
+
+<nav aria-label="Topics" id="nav"></nav>
+
+<main id="answers"></main>
+<p id="none" role="status" hidden>Nothing here matches that. <a href="#contact">Write to us</a> and we’ll help.</p>
+
+<section id="contact">
+  <div class="in">
+    <div>
+      <h2>Still stuck? Write to us</h2>
+      <p>Fill this in and it turns into an email you can check before you send it. The more you can tell us about what happened just before, the faster we can fix it.</p>
+      <p id="addr"></p>
+      <p><strong>If the game crashed,</strong> attach the file <code>godot.log</code>. Press Windows + R, paste this and press Enter, and you’ll see it:</p>
+      <p class="path"><code>%APPDATA%\Godpicked\logs</code><button type="button" data-copy="%APPDATA%\Godpicked\logs">Copy</button></p>
+      <p>It’s plain text, so you can read it first. If you’ve started the game again since the crash, the older files in that folder are the ones we need.</p>
+    </div>
+    <form id="mail">
+      <label for="kind">What’s it about?</label>
+      <select id="kind"><option>Something is broken</option><option>The game crashed</option><option>Playing with friends</option><option>My save or embers</option><option>An idea or feedback</option><option>Something else</option></select>
+      <label for="what">What happened?</label>
+      <textarea id="what" rows="6" required placeholder="What were you doing, and what did you see?"></textarea>
+      <div class="two">
+        <div><label for="ver">Game version</label><input id="ver" placeholder="Bottom right of the title screen"></div>
+        <div><label for="pc">Your PC</label><input id="pc" placeholder="Graphics card, if you know it"></div>
+      </div>
+      <div class="go">
+        <button type="submit" id="send">Open in my email app</button>
+        <button type="button" id="gmail">Open in Gmail</button>
+        <button type="button" id="copy">Copy the message</button>
+      </div>
+      <p id="said" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div>
+      <h2>Privacy</h2>
+      <p>This page sets no cookies and has no ads or tracking. What you type stays in your browser until you send the email yourself. We only use your email to answer you. The page is hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitors’ IP addresses for security</a>.</p>
+    </div>
+    <div>
+      <h2>Refunds</h2>
+      <p>Steam handles payments and refunds, so we can’t do those for you. Ask at <a href="https://help.steampowered.com/">Steam Support</a>.</p>
+    </div>
+  </div>
+</footer>
+<script src="answers.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

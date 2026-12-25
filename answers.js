@@ -1,0 +1,40 @@
+// Everything the page says lives here.
+// The support address players write to.
+const SUPPORT_EMAIL = "confusegamin@gmail.com";
+
+// [id, god, their line from the game, colour, heading, [[question, answer in HTML], ...]]
+const TOPICS = [
+  ["starting", "orrumak", "Breathe. Good. Again.", "#a5d67a", "Starting and crashing", [
+    ["The game won’t open, or closes right away", `<ol><li>Restart your PC.</li><li>Update your graphics driver from <a href="https://www.nvidia.com/drivers">NVIDIA</a>, <a href="https://www.amd.com/support">AMD</a> or <a href="https://www.intel.com/content/www/us/en/download-center/home.html">Intel</a>. The game draws with Vulkan, and an old driver can stop it opening.</li><li>In Steam, right-click Godpicked, then Properties, Installed Files, and choose <b>Verify integrity of game files</b>.</li></ol><p>If it still won’t start, <a href="#contact">send us the log file</a>.</p>`],
+    ["The screen is black or on the wrong monitor", `<p>Start the game in a window instead. Close it, press Windows + R, paste <code>%APPDATA%\\Godpicked</code> and press Enter. Open <code>settings.cfg</code> in Notepad, change <code>fullscreen=true</code> to <code>fullscreen=false</code>, and save. Change nothing else in there, because your progress is in the same file.</p>`],
+    ["It crashed in the middle of a run", `<p>Sorry about that. Embers from that run are lost, because they’re only added when a run ends or you leave it. The ones you already had are safe. Please <a href="#contact">tell us what was happening</a> so we can fix it.</p>`],
+  ]],
+  ["speed", "shrezzo", "why would you ever stop", "#4fe0cf", "Slow or choppy", [
+    ["How do I make it run faster?", `<ol><li>Set <b>Settings, Graphics</b> to <b>Low (faster)</b>. This helps the most.</li><li>Close other heavy programs, especially browsers with video.</li><li>On a laptop, plug it in and make sure it uses the stronger graphics card. In Windows, that’s Settings, System, Display, Graphics.</li></ol>`],
+    ["It’s too dark to see", `<p>Raise <b>Brightness</b> in Settings. You can open Settings from the pause menu, so you can adjust it while looking at the woods.</p>`],
+    ["The camera makes me feel sick", `<p>In Settings, try a wider <b>Field of view</b> and a slower <b>Mouse speed</b>.</p>`],
+  ]],
+  ["friends", "oonwick", "Oh! Company. Come in, come in, mind the wax.", "#ffb45c", "Playing with friends", [
+    ["How do we play together?", `<p>Up to four people can play. One person picks <b>Play with friends</b> and becomes the host.</p><p><b>Through Steam:</b> the lobby lists your friends who are online. Click a name to invite them.</p><p><b>With a code:</b> the host chooses <b>Use a code instead</b> and sends the code. Everyone else picks <b>Join a friend</b> and types it in. Only share an online code with people you trust, because it contains the host’s internet address.</p>`],
+    ["“Couldn’t reach that game”", `<ul><li>Check the code. It’s 10 letters and numbers, like ABCDE-FGH23.</li><li>The host has to be waiting in the lobby.</li><li>Use the <b>Online code</b> from another house, and the <b>Same Wi-Fi code</b> at home.</li><li>If Windows asks the host about network access, choose Allow.</li></ul><p>Steam invites skip all of this, so try one of those if you can.</p>`],
+    ["There’s no online code in my lobby", `<p>Your router didn’t let the game open a connection. Use a Steam invite, turn on UPnP in your router, or forward <b>UDP port 24515</b> to your PC. A free private network app like Tailscale also works if all of you use it.</p>`],
+    ["“You and the host have different versions of the game”", `<p>Everyone needs the same version. Restart Steam so it picks up the update, then compare the version numbers in the bottom right of the title screen.</p>`],
+    ["Can someone join halfway through?", `<p>No, only from the lobby. If you see “They’re already out in the woods”, wait for their run to end.</p>`],
+    ["What happens if the host leaves?", `<p>The run ends for everyone, and you each keep the embers you earned.</p>`],
+    ["My friend is down. How do I help?", `<p>Stand right next to them for three seconds.</p>`],
+  ]],
+  ["saves", "gubbintock", "It was like this when I found it.", "#ff9aa8", "Saves and embers", [
+    ["Where is my save?", `<p>Press Windows + R, paste <code>%APPDATA%\\Godpicked</code> and press Enter. <code>settings.cfg</code> holds your embers, gifts, best run and settings.</p>`],
+    ["Move my progress to another PC", `<p>Close the game on both. Copy <code>settings.cfg</code> into the same folder on the other PC. If there’s one there already, it gets replaced, so keep a copy of whichever you might want.</p>`],
+    ["My embers or gifts are gone", `<p>The game keeps the save from the time before as <code>settings.cfg.bak</code>. Close the game first and copy the whole folder somewhere safe. Then delete <code>settings.cfg</code> and start the game, and it will load the older one.</p>`],
+    ["Do I keep embers if I quit a run early?", `<p>Yes, once you’re 20 seconds in. Leaving from the pause menu or closing the window both count.</p>`],
+  ]],
+  ["playing", "mirrowen", "I saw you before you looked up.", "#c9a8ff", "How to play", [
+    ["What are the controls?", `<dl><div><dt>W A S D</dt><dd>Run (arrow keys work too)</dd></div><div><dt>Mouse</dt><dd>Look around</dd></div><div><dt>Space</dt><dd>Jump</dd></div><div><dt>Shift</dt><dd>Dash, and nothing hurts you mid-dash</dd></div><div><dt>E</dt><dd>Go through the gate</dd></div><div><dt>1 to 4</dt><dd>Pick a card, or click it</dd></div><div><dt>M or Tab</dt><dd>Big map</dd></div><div><dt>Esc</dt><dd>Menu</dd></div></dl>`],
+    ["How do I attack?", `<p>Your weapons fire by themselves when monsters are close enough. The god you pick decides your first one, and level-up cards add more.</p>`],
+    ["The gate won’t let us through", `<p>Everyone still standing has to be next to it. Then press E. It’s open from the start of each stage, so you don’t have to wait for the timer.</p>`],
+    ["What happens when the ten minutes run out?", `<p>You can stay, but everything gets stronger every minute after that.</p>`],
+    ["Does it work with a controller?", `<p>Not right now. It’s keyboard and mouse only, and the keys can’t be changed.</p>`],
+    ["Does it run on Mac or Linux?", `<p>It’s made for Windows. We haven’t tested it on anything else.</p>`],
+  ]],
+];
