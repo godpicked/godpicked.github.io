@@ -42,32 +42,48 @@ $("find").addEventListener("submit", e => {
 // the message
 const said = t => { $("said").textContent = t; };
 const subject = () => "Godpicked: " + $("kind").value;
-const body = () => $("what").value.trim() + "\n\nGame version: " + ($("ver").value.trim() || "not sure") + "\nPC: " + ($("pc").value.trim() || "not sure") + "\n";
-const ready = () => $("mail").reportValidity();
-async function copy(text, done) {
-  try { await navigator.clipboard.writeText(text); said(done); }
-  catch { said("Your browser blocked copying. Select the text and copy it by hand."); }
+const body = () => $("what").value.trim() + "\n\nGame version: " + ($("ver").value.trim() || "not sure") + "\nPC: " + ($("pc").value.trim() || "not sure");
+const LOG_MAX = 20000;      // the end of a log is where the crash is
+async function log() {
+  const f = $("log").files[0];
+  if (!f) return "";
+  const t = await f.slice(-LOG_MAX).text();
+  return "\n\n" + f.name + (f.size > LOG_MAX ? " (the last part)" : "") + ":\n" + t;
 }
-if (SUPPORT_EMAIL) {
-  const a = document.createElement("a");
-  a.href = "mailto:" + SUPPORT_EMAIL;
-  a.textContent = SUPPORT_EMAIL;
-  $("addr").append("Or write straight to ", a, ".");
-} else {
-  $("addr").textContent = "Our support email is being set up, so sending is switched off for now.";
-  $("send").disabled = $("gmail").disabled = true;
-}
-$("mail").addEventListener("submit", e => {
+const mailto = document.createElement("a");
+mailto.href = "mailto:" + SUPPORT_EMAIL;
+mailto.textContent = SUPPORT_EMAIL;
+$("addr").append("You can also write to ", mailto, ".");
+
+$("mail").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!SUPPORT_EMAIL) return;
-  location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`;
-  said("Your email app should open with the message. If nothing happened, use one of the other buttons.");
+  if ($("send").disabled) return;
+  $("send").disabled = true;
+  said("Sending...");
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 20000);
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", Accept: "application/json"},
+      body: JSON.stringify({access_key: SEND_KEY, subject: subject(), from_name: "Godpicked support", email: $("from").value.trim(), message: body() + await log()}),
+      signal: stop.signal,
+    });
+    const back = await r.json().catch(() => ({}));
+    if (!r.ok || back.success === false) throw new Error(back.message || r.status);
+    $("mail").reset();
+    $("copy").hidden = true;
+    said("Sent. Thank you! We’ll answer by email.");
+  } catch {
+    $("copy").hidden = false;
+    said("That didn’t go through. Try again in a moment, or copy the message and email it to " + SUPPORT_EMAIL + ".");
+  }
+  clearTimeout(timer);
+  $("send").disabled = false;
 });
-$("gmail").addEventListener("click", () => {
-  if (ready()) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}&su=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`, "_blank", "noopener");
-});
-$("copy").addEventListener("click", () => {
-  if (ready()) copy((SUPPORT_EMAIL ? "To: " + SUPPORT_EMAIL + "\n" : "") + "Subject: " + subject() + "\n\n" + body(), SUPPORT_EMAIL ? "Copied. Paste it into an email to " + SUPPORT_EMAIL + "." : "Copied.");
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(subject() + "\n\n" + body() + await log()); said("Copied. Paste it into an email to " + SUPPORT_EMAIL + "."); }
+  catch { said("Your browser blocked copying. Select the text and copy it by hand."); }
 });
 for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 2000); }

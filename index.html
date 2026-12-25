@@ -39,25 +39,28 @@
   <div class="in">
     <div>
       <h2>Still stuck? Write to us</h2>
-      <p>Fill this in and it turns into an email you can check before you send it. The more you can tell us about what happened just before, the faster we can fix it.</p>
+      <p>Your message goes straight to us, and we’ll answer by email. The more you can tell us about what happened just before, the faster we can fix it.</p>
       <p id="addr"></p>
-      <p><strong>If the game crashed,</strong> attach the file <code>godot.log</code>. Press Windows + R, paste this and press Enter, and you’ll see it:</p>
+      <p><strong>If the game crashed,</strong> add the file <code>godot.log</code> to your message. Press Windows + R, paste this and press Enter to find it:</p>
       <p class="path"><code>%APPDATA%\Godpicked\logs</code><button type="button" data-copy="%APPDATA%\Godpicked\logs">Copy</button></p>
       <p>It’s plain text, so you can read it first. If you’ve started the game again since the crash, the older files in that folder are the ones we need.</p>
     </div>
     <form id="mail">
       <label for="kind">What’s it about?</label>
       <select id="kind"><option>Something is broken</option><option>The game crashed</option><option>Playing with friends</option><option>My save or embers</option><option>An idea or feedback</option><option>Something else</option></select>
+      <label for="from">Your email, so we can answer</label>
+      <input id="from" type="email" required autocomplete="email" maxlength="200">
       <label for="what">What happened?</label>
-      <textarea id="what" rows="6" required placeholder="What were you doing, and what did you see?"></textarea>
+      <textarea id="what" rows="6" required maxlength="5000" placeholder="What were you doing, and what did you see?"></textarea>
       <div class="two">
-        <div><label for="ver">Game version</label><input id="ver" placeholder="Bottom right of the title screen"></div>
-        <div><label for="pc">Your PC</label><input id="pc" placeholder="Graphics card, if you know it"></div>
+        <div><label for="ver">Game version</label><input id="ver" maxlength="100" placeholder="Bottom right of the title screen"></div>
+        <div><label for="pc">Your PC</label><input id="pc" maxlength="200" placeholder="Graphics card, if you know it"></div>
       </div>
+      <label for="log">Log file, if it crashed</label>
+      <input id="log" type="file" accept=".log,.txt">
       <div class="go">
-        <button type="submit" id="send">Open in my email app</button>
-        <button type="button" id="gmail">Open in Gmail</button>
-        <button type="button" id="copy">Copy the message</button>
+        <button type="submit" id="send">Send</button>
+        <button type="button" id="copy" hidden>Copy the message</button>
       </div>
       <p id="said" role="status"></p>
     </form>
@@ -68,7 +71,7 @@
   <div class="in">
     <div>
       <h2>Privacy</h2>
-      <p>This page sets no cookies and has no ads or tracking. What you type stays in your browser until you send the email yourself. We only use your email to answer you. The page is hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitors’ IP addresses for security</a>.</p>
+      <p>This page sets no cookies and has no ads or tracking. When you press Send, your message, your email and any log file you added go to us through <a href="https://web3forms.com/">Web3Forms</a>, a form service. It can keep a copy for up to three years, along with your IP address and browser type. We only use your email to answer you. The page is hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitors’ IP addresses for security</a>.</p>
     </div>
     <div>
       <h2>Refunds</h2>

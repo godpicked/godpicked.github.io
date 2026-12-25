@@ -1,6 +1,8 @@
 // Everything the page says lives here.
 // The support address players write to.
 const SUPPORT_EMAIL = "confusegamin@gmail.com";
+// The Web3Forms key that delivers the form to that address. It is meant to be public.
+const SEND_KEY = "";
 
 // [id, god, their line from the game, colour, heading, [[question, answer in HTML], ...]]
 const TOPICS = [
