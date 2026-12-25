@@ -74,9 +74,10 @@ $("mail").addEventListener("submit", async e => {
     $("mail").reset();
     $("copy").hidden = true;
     said("Sent. Thank you! We’ll answer by email.");
-  } catch {
+  } catch (err) {
+    console.warn("send failed:", err);
     $("copy").hidden = false;
-    said("That didn’t go through. Try again in a moment, or copy the message and email it to " + SUPPORT_EMAIL + ".");
+    said("That didn’t go through. Try again in a moment, or copy the message and email it to " + SUPPORT_EMAIL + ". (" + (err.name === "AbortError" ? "timed out" : err.message) + ")");
   }
   clearTimeout(timer);
   $("send").disabled = false;
