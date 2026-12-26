@@ -1,6 +1,6 @@
 {
 const $ = id => document.getElementById(id);
-const GODS = {orrumak: "Orrumak", shrezzo: "Shrezzo", oonwick: "Oonwick", gubbintock: "Gubbintock", mirrowen: "Mirrowen"};
+const GODS = {orrumak: "Rumble", shrezzo: "Shred", oonwick: "Wick", gubbintock: "Tock", mirrowen: "Mira"};
 
 $("nav").innerHTML = TOPICS.map(([id, god, , c, name]) =>
   `<a href="#${id}" style="--c:${c}"><img src="img/${god}.webp" width="256" height="256" alt="">${name}</a>`).join("");
@@ -10,7 +10,7 @@ $("answers").innerHTML = TOPICS.map(([id, god, line, c, name, list]) =>
 
 // search: every word has to be in the topic name, question or answer
 const plain = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
-const ALSO = {lag: "slow or choppy", laggy: "slow or choppy", fps: "slow or choppy", stutter: "slow or choppy", freeze: "crash", gamepad: "controller", keys: "controls", keybinds: "controls", coop: "playing with friends", "co-op": "playing with friends", multiplayer: "playing with friends", revive: "is down", launch: "won't open"};
+const ALSO = {lag: "slow or choppy", laggy: "slow or choppy", fps: "slow or choppy", stutter: "slow or choppy", freeze: "crash", gamepad: "controller", keys: "controls", keybinds: "controls", coop: "playing with friends", "co-op": "playing with friends", multiplayer: "playing with friends", revive: "is down", launch: "won't open", merge: "fuse", combine: "fuse", fusion: "fuse", fusions: "fuse", altar: "horned table", minigame: "horned table", levels: "maps", stages: "maps"};
 function search() {
   const typed = plain($("q").value).trim();
   const words = typed.split(/\s+/).filter(Boolean);
