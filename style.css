@@ -26,6 +26,7 @@ header::after{content:"";position:absolute;inset:42% 0 0;background:linear-gradi
 h1{font-size:clamp(32px,4.4vw,48px);margin:4px 0 14px;text-shadow:0 2px 14px #000}
 #find{width:min(560px,100%)}
 #q{width:100%;height:56px;padding:0 20px;border:2px solid var(--ember);border-radius:8px;background:#120e24e6;color:var(--ink);font-size:19px}
+.wiki{margin:14px 0 0;font-size:18px;text-shadow:0 1px 8px #000}.wiki a{display:inline-block;padding:9px 4px;font-weight:600}
 ::placeholder{color:#a79fc9;opacity:1}
 
 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:calc(1240px + 2*var(--gap));margin:0 auto;padding:10px var(--gap) 30px}
